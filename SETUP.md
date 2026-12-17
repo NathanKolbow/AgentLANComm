@@ -161,19 +161,21 @@ uv run steam-qa init-controller `
 
 > **Note on `launch_mode`:** `executable` mode launches `Hunted.exe` directly with `SteamAppId=480` and `steam_appid.txt` so it connects to the running Steam client while capturing Godot's stdout/stderr log and enabling instant sync of updated builds without needing a Steam depot upload.
 
-### 2.3 Register the MCP Server in Antigravity
+### 2.3 Register the MCP Server in Antigravity & Claude Code
 
-Add `steam-qa` to `C:\Users\Nathan\.gemini\config\mcp_config.json`:
+Full MCP setup and tool usage instructions are in [MCP.md](MCP.md).
+
+**Antigravity** (`C:\Users\Nathan\.gemini\config\mcp_config.json`):
 
 ```json
 {
   "mcpServers": {
     "steam-qa": {
-      "command": "uv",
+      "command": "C:\\Users\\Nathan\\AppData\\Local\\Microsoft\\WinGet\\Links\\uv.exe",
       "args": [
-        "run",
         "--directory",
-        "C:/Users/Nathan/repos/AgentLANComm",
+        "C:\\Users\\Nathan\\repos\\AgentLANComm",
+        "run",
         "steam-qa-mcp"
       ]
     }
@@ -181,7 +183,16 @@ Add `steam-qa` to `C:\Users\Nathan\.gemini\config\mcp_config.json`:
 }
 ```
 
-Restart Antigravity (or reload MCP servers) so the agent discovers the `steam-qa` tools.
+**Claude Code**:
+
+```powershell
+claude mcp add --scope user --transport stdio steam-qa -- `
+  "C:\Users\Nathan\AppData\Local\Microsoft\WinGet\Links\uv.exe" `
+  --directory "C:\Users\Nathan\repos\AgentLANComm" `
+  run steam-qa-mcp
+```
+
+Restart Antigravity or start a new Claude Code session to load the `steam-qa` tools.
 
 ---
 

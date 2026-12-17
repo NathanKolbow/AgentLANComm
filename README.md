@@ -96,23 +96,36 @@ uv run steam-qa status
 uv run steam-qa capture --out test_both.jpg
 ```
 
-3. Register the MCP server in Antigravity (`~/.gemini/config/mcp_config.json`):
+3. Register the MCP server (for both **Antigravity** and **Claude Code** — see [MCP.md](MCP.md) for full setup and tool usage):
+
+**Antigravity** (`~/.gemini/config/mcp_config.json`):
 
 ```json
 {
   "mcpServers": {
     "steam-qa": {
-      "command": "uv",
+      "command": "C:\\Users\\Nathan\\AppData\\Local\\Microsoft\\WinGet\\Links\\uv.exe",
       "args": [
-        "run",
         "--directory",
-        "C:/Users/Nathan/repos/AgentLANComm",
+        "C:\\Users\\Nathan\\repos\\AgentLANComm",
+        "run",
         "steam-qa-mcp"
       ]
     }
   }
 }
 ```
+
+**Claude Code**:
+
+```powershell
+claude mcp add --scope user --transport stdio steam-qa -- `
+  "C:\Users\Nathan\AppData\Local\Microsoft\WinGet\Links\uv.exe" `
+  --directory "C:\Users\Nathan\repos\AgentLANComm" `
+  run steam-qa-mcp
+```
+
+See [SETUP.md](SETUP.md) for the Hunted-specific dual-PC setup runbook and [MCP.md](MCP.md) for the full MCP tool reference.
 
 ---
 
