@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Local configs with auth tokens and QA output artifacts
+steam-qa.node.json
+steam-qa.controller.json
+qa_capture.*
+*.log
