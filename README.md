@@ -31,7 +31,7 @@ Dual-machine Steam multiplayer QA pipeline and **Model Context Protocol (MCP)** 
 On **both** Windows machines (Python 3.11+):
 
 ```powershell
-cd C:\Users\Nathan\.gemini\antigravity-cli\scratch\steam-qa-bridge
+cd C:\Users\Nathan\repos\AgentLANComm
 uv sync
 ```
 
@@ -106,7 +106,7 @@ uv run steam-qa capture --out test_both.jpg
       "args": [
         "run",
         "--directory",
-        "C:/Users/Nathan/.gemini/antigravity-cli/scratch/steam-qa-bridge",
+        "C:/Users/Nathan/repos/AgentLANComm",
         "steam-qa-mcp"
       ]
     }
